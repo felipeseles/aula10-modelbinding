@@ -1,0 +1,64 @@
+@model CadastroAluno.Models.Aluno
+
+@{
+    ViewData["Title"] = "Cadastro Realizado!";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+
+            <!-- Mensagem de sucesso -->
+            <div class="alert alert-success d-flex align-items-center mb-4" role="alert">
+                <i class="bi bi-check-circle-fill fs-4 me-3"></i>
+                <div>
+                    <strong>Cadastro realizado com sucesso!</strong><br>
+                    Os dados do aluno foram registrados no sistema.
+                </div>
+            </div>
+
+            <!-- Card com dados do aluno -->
+            <div class="card shadow-sm">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">
+                        <i class="bi bi-person-check-fill me-2"></i>Dados do Aluno Cadastrado
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <table class="table table-borderless mb-0">
+                        <tbody>
+                            <tr>
+                                <th class="text-muted" style="width: 200px;">Nome Completo</th>
+                                <td>@Model.Nome</td>
+                            </tr>
+                            <tr>
+                                <th class="text-muted">Email</th>
+                                <td>@Model.Email</td>
+                            </tr>
+                            <tr>
+                                <th class="text-muted">RA</th>
+                                <td>@Model.RA</td>
+                            </tr>
+                            <tr>
+                                <th class="text-muted">Curso</th>
+                                <td>@Model.Curso</td>
+                            </tr>
+                            <tr>
+                                <th class="text-muted">Data de Nascimento</th>
+                                <td>@Model.DataNascimento.ToString("dd/MM/yyyy")</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Botão para cadastrar outro aluno -->
+            <div class="d-grid mt-3">
+                <a asp-action="Cadastrar" class="btn btn-outline-primary btn-lg">
+                    <i class="bi bi-plus-circle me-2"></i>Cadastrar outro Aluno
+                </a>
+            </div>
+
+        </div>
+    </div>
+</div>

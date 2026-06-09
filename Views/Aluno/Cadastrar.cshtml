@@ -1,0 +1,71 @@
+@model CadastroAluno.Models.Aluno
+
+@{
+    ViewData["Title"] = "Cadastro de Aluno";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">
+                        <i class="bi bi-person-plus-fill me-2"></i>Cadastro de Aluno
+                    </h4>
+                </div>
+                <div class="card-body">
+
+                    <form asp-action="Cadastrar" method="post">
+
+                        <div class="mb-3">
+                            <label asp-for="Nome" class="form-label fw-semibold"></label>
+                            <input asp-for="Nome" class="form-control" placeholder="Ex: João da Silva" />
+                            <span asp-validation-for="Nome" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Email" class="form-label fw-semibold"></label>
+                            <input asp-for="Email" class="form-control" placeholder="Ex: joao@email.com" />
+                            <span asp-validation-for="Email" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="RA" class="form-label fw-semibold"></label>
+                            <input asp-for="RA" class="form-control" placeholder="Ex: 1234567" />
+                            <span asp-validation-for="RA" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Curso" class="form-label fw-semibold"></label>
+                            <select asp-for="Curso" class="form-select">
+                                <option value="">-- Selecione o Curso --</option>
+                                <option value="Ciência da Computação">Ciência da Computação</option>
+                                <option value="Sistemas de Informação">Sistemas de Informação</option>
+                                <option value="Engenharia de Software">Engenharia de Software</option>
+                                <option value="Análise e Desenvolvimento de Sistemas">Análise e Desenvolvimento de Sistemas</option>
+                                <option value="Redes de Computadores">Redes de Computadores</option>
+                            </select>
+                            <span asp-validation-for="Curso" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="DataNascimento" class="form-label fw-semibold"></label>
+                            <input asp-for="DataNascimento" class="form-control" type="date" />
+                            <span asp-validation-for="DataNascimento" class="text-danger small"></span>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                Cadastrar Aluno
+                            </button>
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
